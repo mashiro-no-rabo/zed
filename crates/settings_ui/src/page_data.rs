@@ -202,6 +202,7 @@ fn general_page() -> SettingsPage {
             }),
         ]
     }
+
     fn security_section() -> [SettingsPageItem; 2] {
         [
             SettingsPageItem::SectionHeader("Security"),
@@ -2761,7 +2762,7 @@ fn languages_and_tools_page(cx: &App) -> SettingsPage {
         ]
     }
 
-    fn inline_diagnostics_section() -> [SettingsPageItem; 5] {
+    fn inline_diagnostics_section() -> [SettingsPageItem; 7] {
         [
             SettingsPageItem::SectionHeader("Inline Diagnostics"),
             SettingsPageItem::SettingItem(SettingItem {
@@ -2863,6 +2864,58 @@ fn languages_and_tools_page(cx: &App) -> SettingsPage {
                             .inline
                             .get_or_insert_default()
                             .min_column = value;
+                    },
+                }),
+                metadata: None,
+                files: USER,
+            }),
+            SettingsPageItem::SettingItem(SettingItem {
+                title: "Font Family",
+                description: "Font family for inline diagnostics. If not set, defaults to buffer font family.",
+                field: Box::new(SettingField {
+                    json_path: Some("diagnostics.inline.font_family"),
+                    pick: |settings_content| {
+                        settings_content
+                            .diagnostics
+                            .as_ref()?
+                            .inline
+                            .as_ref()?
+                            .font_family
+                            .as_ref()
+                    },
+                    write: |settings_content, value| {
+                        settings_content
+                            .diagnostics
+                            .get_or_insert_default()
+                            .inline
+                            .get_or_insert_default()
+                            .font_family = value;
+                    },
+                }),
+                metadata: None,
+                files: USER,
+            }),
+            SettingsPageItem::SettingItem(SettingItem {
+                title: "Font Size",
+                description: "Font size for inline diagnostics in pixels. If not set, defaults to a slightly smaller size than the buffer font.",
+                field: Box::new(SettingField {
+                    json_path: Some("diagnostics.inline.font_size"),
+                    pick: |settings_content| {
+                        settings_content
+                            .diagnostics
+                            .as_ref()?
+                            .inline
+                            .as_ref()?
+                            .font_size
+                            .as_ref()
+                    },
+                    write: |settings_content, value| {
+                        settings_content
+                            .diagnostics
+                            .get_or_insert_default()
+                            .inline
+                            .get_or_insert_default()
+                            .font_size = value;
                     },
                 }),
                 metadata: None,
@@ -8248,7 +8301,7 @@ fn language_settings_data() -> Box<[SettingsPageItem]> {
         ]
     }
 
-    fn inlay_hints_section() -> [SettingsPageItem; 10] {
+    fn inlay_hints_section() -> [SettingsPageItem; 12] {
         [
             SettingsPageItem::SectionHeader("Inlay Hints"),
             SettingsPageItem::SettingItem(SettingItem {
@@ -8450,6 +8503,44 @@ fn language_settings_data() -> Box<[SettingsPageItem]> {
                     }
                     .unimplemented(),
                 ),
+                metadata: None,
+                files: USER | PROJECT,
+            }),
+            SettingsPageItem::SettingItem(SettingItem {
+                title: "Font Family",
+                description: "Font family for inlay hints. If not set, defaults to buffer font family.",
+                field: Box::new(SettingField {
+                    json_path: Some("languages.$(language).inlay_hints.font_family"),
+                    pick: |settings_content| {
+                        language_settings_field(settings_content, |language| {
+                            language.inlay_hints.as_ref()?.font_family.as_ref()
+                        })
+                    },
+                    write: |settings_content, value| {
+                        language_settings_field_mut(settings_content, value, |language, value| {
+                            language.inlay_hints.get_or_insert_default().font_family = value;
+                        })
+                    },
+                }),
+                metadata: None,
+                files: USER | PROJECT,
+            }),
+            SettingsPageItem::SettingItem(SettingItem {
+                title: "Font Size",
+                description: "Font size for inlay hints. If not set, defaults to buffer font size.",
+                field: Box::new(SettingField {
+                    json_path: Some("languages.$(language).inlay_hints.font_size"),
+                    pick: |settings_content| {
+                        language_settings_field(settings_content, |language| {
+                            language.inlay_hints.as_ref()?.font_size.as_ref()
+                        })
+                    },
+                    write: |settings_content, value| {
+                        language_settings_field_mut(settings_content, value, |language, value| {
+                            language.inlay_hints.get_or_insert_default().font_size = value;
+                        })
+                    },
+                }),
                 metadata: None,
                 files: USER | PROJECT,
             }),

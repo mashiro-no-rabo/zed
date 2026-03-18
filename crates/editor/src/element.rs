@@ -2498,6 +2498,12 @@ impl EditorElement {
                 1.0
             };
 
+            let inline_settings = &ProjectSettings::get_global(cx).diagnostics.inline;
+            let mut diagnostic_font = style.text.font();
+            if let Some(family) = &inline_settings.font_family {
+                diagnostic_font.family = SharedString::from(family.0.clone());
+            }
+
             let mut element = h_flex()
                 .id(("diagnostic", row.0))
                 .h(line_height)
@@ -2509,8 +2515,13 @@ impl EditorElement {
                     .color(cx)
                     .opacity(0.05))
                 .text_color(severity_to_color(&diagnostic_to_render.severity).color(cx))
-                .text_sm()
-                .font(style.text.font())
+                .when_some(inline_settings.font_size, |element, size| {
+                    element.text_size(size)
+                })
+                .when(inline_settings.font_size.is_none(), |element| {
+                    element.text_sm()
+                })
+                .font(diagnostic_font)
                 .child(diagnostic_to_render.message.clone())
                 .into_any();
 
@@ -8928,9 +8939,16 @@ impl LineWithInvisibles {
                             line_exceeded_max_len = true;
                         }
 
+                        let mut font = text_style.font();
+                        if highlighted_chunk.is_inlay {
+                            if let Some(family) = &editor_style.inlay_hints_font_family {
+                                font.family = family.clone();
+                            }
+                        }
+
                         styles.push(TextRun {
                             len: line_chunk.len(),
-                            font: text_style.font(),
+                            font,
                             color: text_style.color,
                             background_color: text_style.background_color,
                             underline: text_style.underline,

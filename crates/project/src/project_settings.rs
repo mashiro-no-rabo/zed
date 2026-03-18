@@ -22,7 +22,7 @@ pub use settings::BinarySettings;
 pub use settings::DirenvSettings;
 pub use settings::LspSettings;
 use settings::{
-    DapSettingsContent, EditorconfigEvent, InvalidSettingsError, LocalSettingsKind,
+    DapSettingsContent, EditorconfigEvent, FontFamilyName, InvalidSettingsError, LocalSettingsKind,
     LocalSettingsPath, RegisterSetting, SemanticTokenRules, Settings, SettingsLocation,
     SettingsStore, parse_json_with_comments, watch_config_file,
 };
@@ -570,7 +570,7 @@ pub struct DiagnosticsSettings {
     pub inline: InlineDiagnosticsSettings,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct InlineDiagnosticsSettings {
     /// Whether or not to show inline diagnostics
     ///
@@ -594,6 +594,12 @@ pub struct InlineDiagnosticsSettings {
     pub min_column: u32,
 
     pub max_severity: Option<DiagnosticSeverity>,
+    /// The font family for inline diagnostics.
+    /// If not set, defaults to the buffer font family.
+    pub font_family: Option<FontFamilyName>,
+    /// The font size for inline diagnostics in pixels.
+    /// If not set, uses a slightly smaller size than the buffer font.
+    pub font_size: Option<gpui::Pixels>,
 }
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, JsonSchema, PartialEq, Eq)]
@@ -721,6 +727,8 @@ impl Settings for ProjectSettings {
                     padding: inline_diagnostics.padding.unwrap(),
                     min_column: inline_diagnostics.min_column.unwrap(),
                     max_severity: inline_diagnostics.max_severity.map(Into::into),
+                    font_family: inline_diagnostics.font_family.clone(),
+                    font_size: inline_diagnostics.font_size.map(|s| gpui::px(s.0)),
                 },
             },
             git: git_settings,

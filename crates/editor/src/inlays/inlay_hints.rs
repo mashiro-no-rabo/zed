@@ -40,7 +40,7 @@ pub fn inlay_hint_settings(
 ) -> InlayHintSettings {
     let file = snapshot.file_at(location);
     let language = snapshot.language_at(location).map(|l| l.name());
-    language_settings(language, file, cx).inlay_hints
+    language_settings(language, file, cx).inlay_hints.clone()
 }
 
 #[derive(Debug)]
@@ -495,7 +495,7 @@ impl Editor {
             InlayHintRefreshReason::SettingsChange(new_settings) => {
                 let visible_inlay_hints =
                     Self::visible_inlay_hints(self.display_map.read(cx)).collect::<Vec<_>>();
-                match inlay_hints.update_settings(*new_settings, visible_inlay_hints) {
+                match inlay_hints.update_settings(new_settings.clone(), visible_inlay_hints) {
                     ControlFlow::Break(Some(InlaySplice {
                         to_remove,
                         to_insert,
@@ -1037,6 +1037,8 @@ pub mod tests {
                 show_other_hints: Some(allowed_hint_kinds.contains(&None)),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
         let (_, editor, fake_server) = prepare_test_objects(cx, |fake_server, file_with_hints| {
@@ -1231,6 +1233,8 @@ pub mod tests {
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -1341,6 +1345,8 @@ pub mod tests {
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -1590,6 +1596,8 @@ pub mod tests {
                 show_other_hints: Some(allowed_hint_kinds.contains(&None)),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -1755,6 +1763,8 @@ pub mod tests {
                     show_other_hints: Some(new_allowed_hint_kinds.contains(&None)),
                     show_background: Some(false),
                     toggle_on_modifiers_press: None,
+                    font_family: None,
+                    font_size: None,
                 })
             });
             cx.executor().run_until_parked();
@@ -1802,6 +1812,8 @@ pub mod tests {
                 show_other_hints: Some(another_allowed_hint_kinds.contains(&None)),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
         cx.executor().run_until_parked();
@@ -1875,6 +1887,8 @@ pub mod tests {
                 show_other_hints: Some(final_allowed_hint_kinds.contains(&None)),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
         cx.executor().run_until_parked();
@@ -1949,6 +1963,8 @@ pub mod tests {
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -2313,6 +2329,8 @@ pub mod tests {
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -2929,6 +2947,8 @@ let c = 3;"#
                 show_other_hints: Some(false),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -3129,6 +3149,8 @@ let c = 3;"#
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
         cx.executor().run_until_parked();
@@ -3168,6 +3190,8 @@ let c = 3;"#
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -3279,6 +3303,8 @@ let c = 3;"#
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -3361,6 +3387,8 @@ let c = 3;"#
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
         cx.executor().run_until_parked();
@@ -3427,6 +3455,8 @@ let c = 3;"#
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -3653,6 +3683,8 @@ let c = 3;"#
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 
@@ -4598,6 +4630,8 @@ let c = 3;"#
                 show_other_hints: Some(true),
                 show_background: Some(false),
                 toggle_on_modifiers_press: None,
+                font_family: None,
+                font_size: None,
             })
         });
 

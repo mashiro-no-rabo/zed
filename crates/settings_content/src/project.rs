@@ -13,8 +13,9 @@ use settings_macros::{MergeFrom, with_fallible_options};
 use util::serde::default_true;
 
 use crate::{
-    AllLanguageSettingsContent, DelayMs, ExtendingVec, ParseStatus, ProjectTerminalSettingsContent,
-    RootUserSettings, SaturatingBool, SlashCommandSettings, fallible_options,
+    AllLanguageSettingsContent, DelayMs, ExtendingVec, FontFamilyName, FontSize, ParseStatus,
+    ProjectTerminalSettingsContent, RootUserSettings, SaturatingBool, SlashCommandSettings,
+    fallible_options,
 };
 
 #[with_fallible_options]
@@ -656,7 +657,7 @@ pub enum GitPathStyle {
 }
 
 #[with_fallible_options]
-#[derive(Clone, Debug, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema, MergeFrom)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize, JsonSchema, MergeFrom)]
 pub struct DiagnosticsSettingsContent {
     /// Whether to show the project diagnostics button in the status bar.
     pub button: Option<bool>,
@@ -690,9 +691,7 @@ pub struct LspPullDiagnosticsSettingsContent {
 }
 
 #[with_fallible_options]
-#[derive(
-    Clone, Copy, Debug, PartialEq, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Eq,
-)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize, JsonSchema, MergeFrom)]
 pub struct InlineDiagnosticsSettingsContent {
     /// Whether or not to show inline diagnostics
     ///
@@ -716,6 +715,14 @@ pub struct InlineDiagnosticsSettingsContent {
     pub min_column: Option<u32>,
 
     pub max_severity: Option<DiagnosticSeverityContent>,
+    /// Sets the font family for inline diagnostics.
+    ///
+    /// If not set, defaults to the buffer font family.
+    pub font_family: Option<FontFamilyName>,
+    /// Sets the font size for inline diagnostics in pixels.
+    ///
+    /// If not set, defaults to a slightly smaller size than the buffer font.
+    pub font_size: Option<FontSize>,
 }
 
 #[with_fallible_options]

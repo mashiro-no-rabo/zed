@@ -718,6 +718,12 @@
       "platform": false,
       "function": false,
     },
+    // Sets the font family for inlay hints. If not set, defaults to the buffer font family.
+    // "font_family": "Fira Code",
+    // Sets the font size for inlay hints. If not set, defaults to the buffer font size.
+    // Note: this only applies when inlay hints appear as standalone elements; inline hints
+    // within a line will use the buffer font size.
+    // "font_size": 14,
   },
   // Whether to resize all the panels in a dock when resizing the dock.
   // Can be a combination of "left", "right" and "bottom".
@@ -1438,6 +1444,11 @@
       // The minimum severity of the diagnostics to show inline.
       // Inherits editor's diagnostics' max severity settings when `null`.
       "max_severity": null,
+      // Sets the font family for inline diagnostics. If not set, defaults to the buffer font family.
+      // "font_family": "Fira Code",
+      // Sets the font size for inline diagnostics in pixels.
+      // If not set, defaults to a slightly smaller size than the buffer font.
+      // "font_size": 14,
     },
   },
   // Files or globs of files that will be excluded by Zed entirely. They will be skipped during file

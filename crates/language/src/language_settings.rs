@@ -9,7 +9,7 @@ use ec4rs::{
 use globset::{Glob, GlobMatcher, GlobSet, GlobSetBuilder};
 use gpui::{App, Modifiers, SharedString};
 use itertools::{Either, Itertools};
-use settings::{DocumentFoldingRanges, DocumentSymbols, IntoGpui, SemanticTokens};
+use settings::{DocumentFoldingRanges, DocumentSymbols, FontFamilyName, IntoGpui, SemanticTokens};
 
 pub use settings::{
     AutoIndentMode, CompletionSettingsContent, EditPredictionPromptFormat, EditPredictionProvider,
@@ -330,7 +330,7 @@ impl LanguageSettings {
 }
 
 // The settings for inlay hints.
-#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct InlayHintSettings {
     /// Global switch to toggle hints on and off.
     ///
@@ -377,6 +377,12 @@ pub struct InlayHintSettings {
     ///
     /// Default: None
     pub toggle_on_modifiers_press: Option<Modifiers>,
+    /// The font family for inlay hints.
+    /// If not set, defaults to the buffer font family.
+    pub font_family: Option<FontFamilyName>,
+    /// The font size for inlay hints in pixels.
+    /// If not set, defaults to the buffer font size.
+    pub font_size: Option<gpui::Pixels>,
 }
 
 impl InlayHintSettings {
@@ -642,6 +648,8 @@ impl settings::Settings for AllLanguageSettings {
                     toggle_on_modifiers_press: inlay_hints
                         .toggle_on_modifiers_press
                         .map(|m| m.into_gpui()),
+                    font_family: inlay_hints.font_family,
+                    font_size: inlay_hints.font_size.map(|s| gpui::px(s.0)),
                 },
                 use_autoclose: settings.use_autoclose.unwrap(),
                 use_auto_surround: settings.use_auto_surround.unwrap(),

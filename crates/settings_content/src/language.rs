@@ -6,7 +6,10 @@ use serde::{Deserialize, Serialize, de::Error as _};
 use settings_macros::{MergeFrom, with_fallible_options};
 use std::sync::Arc;
 
-use crate::{DocumentFoldingRanges, DocumentSymbols, ExtendingVec, SemanticTokens, merge_from};
+use crate::{
+    DocumentFoldingRanges, DocumentSymbols, ExtendingVec, FontFamilyName, FontSize, SemanticTokens,
+    merge_from,
+};
 
 /// The state of the modifier keys at some point in time
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema, MergeFrom)]
@@ -716,7 +719,7 @@ pub struct JsxTagAutoCloseSettingsContent {
 
 /// The settings for inlay hints.
 #[with_fallible_options]
-#[derive(Clone, Default, Debug, Serialize, Deserialize, JsonSchema, MergeFrom, PartialEq, Eq)]
+#[derive(Clone, Default, Debug, Serialize, Deserialize, JsonSchema, MergeFrom, PartialEq)]
 pub struct InlayHintSettingsContent {
     /// Global switch to toggle hints on and off.
     ///
@@ -763,6 +766,14 @@ pub struct InlayHintSettingsContent {
     ///
     /// Default: null
     pub toggle_on_modifiers_press: Option<ModifiersContent>,
+    /// Sets the font family for inlay hints.
+    ///
+    /// If not set, defaults to the buffer font family.
+    pub font_family: Option<FontFamilyName>,
+    /// Sets the font size for inlay hints.
+    ///
+    /// If not set, defaults to the buffer font size.
+    pub font_size: Option<FontSize>,
 }
 
 /// The kind of an inlay hint.
