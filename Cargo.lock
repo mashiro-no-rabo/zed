@@ -7534,6 +7534,8 @@ dependencies = [
 name = "go_to_line"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
+ "chrono",
  "editor",
  "gpui",
  "indoc",

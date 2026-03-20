@@ -223,6 +223,15 @@ pub fn deploy_context_menu(
             cx,
         );
 
+        let relative_path_with_line = editor.active_excerpt(cx).and_then(|(_, buffer, _)| {
+            let project = editor.project()?.read(cx);
+            let buffer = buffer.read(cx);
+            let path = buffer.file()?.path();
+            let path = path.display(project.path_style(cx)).to_string();
+            let line = point.to_point(&display_map).row + 1;
+            Some(format!("{}:{}", path, line))
+        });
+
         let is_markdown = editor
             .buffer()
             .read(cx)
@@ -305,6 +314,17 @@ pub fn deploy_context_menu(
                     "Copy Permalink",
                     Box::new(CopyPermalinkToLine),
                 )
+                .when_some(relative_path_with_line, |builder, path_with_line| {
+                    builder.entry(
+                        "Copy Relative Path:Line",
+                        None,
+                        move |_window, cx| {
+                            cx.write_to_clipboard(gpui::ClipboardItem::new_string(
+                                path_with_line.clone(),
+                            ));
+                        },
+                    )
+                })
                 .action_disabled_when(
                     !has_git_repo,
                     "View File History",

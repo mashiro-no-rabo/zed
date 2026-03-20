@@ -1,3 +1,4 @@
+pub mod blame_status;
 pub mod cursor_position;
 
 use cursor_position::UserCaretPosition;
